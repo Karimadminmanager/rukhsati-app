@@ -18,6 +18,9 @@ window.APP_CONFIG = {
   // Where learners send feedback (a form link or a WhatsApp link). Leave empty and the
   // feedback screen offers "copy" only: this app has no server, so nothing reaches you by itself.
   feedbackUrl: '',
+  // The school's WhatsApp number, with the country code and no "+" or spaces. When set, the
+  // feedback screen opens WhatsApp with the learner's feedback already written in.
+  feedbackWhatsApp: '97470396840',
   // Price text shown on the upgrade screen, e.g. { en: 'QAR 25 one-time', ar: '25 ريال مرة واحدة' }.
   price: { en: '', ar: '' },
   // Access codes: SHA-256 hashes made by `node tools/make-codes.mjs`. Never put plain codes here.

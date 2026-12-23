@@ -355,6 +355,12 @@
   }
 
   function fbText() { var f = S.feedback; return L(CFG.appName) + ' — ' + (S.profile ? S.profile.name + ' (' + t('regNoShort') + ' ' + S.profile.regNo + ', ' + S.profile.phone + ', ' + S.profile.email + ')\n' : '') + t('fbRate') + ': ' + (f.rating ? f.rating + ' / 5' : '-') + (f.text ? '\n' + f.text : ''); }
+  // WhatsApp (with the feedback written in) when the school's number is set, otherwise the feedback link, if any.
+  function fbHref() {
+    var wa = String(CFG.feedbackWhatsApp || '').replace(/\D/g, '');
+    if (wa) return 'https://wa.me/' + wa + '?text=' + encodeURIComponent(fbText());
+    return CFG.feedbackUrl || '';
+  }
   function viewFeedback() {
     var stars = [1, 2, 3, 4, 5].map(function (n) {
       return '<button type="button" class="star' + (n <= fbRating ? ' on' : '') + '" data-act="star" data-n="' + n + '" aria-pressed="' + (n === fbRating) + '" aria-label="' + t('fbStar').replace('{n}', n) + '">★</button>';
@@ -362,8 +368,8 @@
     var saved = '';
     if (S.feedback) {
       saved = '<h3>' + t('fbMine') + '</h3><p id="fbSavedText" class="note">' + (S.feedback.rating ? frac(S.feedback.rating, 5) : '') +(S.feedback.text ? ' ' + esc(S.feedback.text) : '') + '</p>' +
-        '<p class="muted">' + t('fbHow') + '</p><div class="row start"><button class="btn" data-act="fbCopy">' + t('fbCopy') + '</button>' +
-        (CFG.feedbackUrl ? '<a class="btn ghost" id="fbLink" href="' + esc(CFG.feedbackUrl) + '" target="_blank" rel="noopener noreferrer">' + t('fbSend') + '</a>' : '') + '</div>';
+        '<p class="muted">' + t('fbHow') + '</p><div class="row start"><button class="btn ghost" data-act="fbCopy">' + t('fbCopy') + '</button>' +
+        (fbHref() ? '<a class="btn" id="fbLink" href="' + esc(fbHref()) + '" target="_blank" rel="noopener noreferrer">' + t('fbSend') + '</a>' : '') + '</div>';
     }
     return '<section class="card"><h2>' + t('feedback') + '</h2><p class="muted">' + t('fbIntro') + '</p>' +
       '<form id="fbForm" class="form" novalidate><div><span class="muted">' + t('fbRate') + '</span><div class="stars" dir="ltr">' + stars + '</div></div>' +
